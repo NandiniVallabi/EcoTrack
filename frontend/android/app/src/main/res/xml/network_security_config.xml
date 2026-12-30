@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Network Security Configuration for EcoTrackAI
+  
+  This file enforces HTTPS-only communication, which is required for:
+  - Google Play Store approval (target SDK 28+)
+  - Preventing man-in-the-middle attacks on user data
+  - Play Store data safety declaration compliance
+
+  All API calls go to Railway backend (HTTPS) and the Angular app is served
+  via Capacitor's internal HTTPS scheme — so no cleartext traffic is needed.
+-->
+<network-security-config>
+
+    <!-- Base configuration: HTTPS only for all domains -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <!-- Trust system CAs (standard CA certificates) -->
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <!--
+      Domain-specific config for Railway backend.
+      Replace with your actual Railway domain after deployment.
+    -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">railway.app</domain>
+        <domain includeSubdomains="true">up.railway.app</domain>
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </domain-config>
+
+</network-security-config>

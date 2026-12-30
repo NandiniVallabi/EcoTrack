@@ -1,0 +1,109 @@
+<div class="auth-wrapper">
+
+  <div class="auth-card">
+
+    <h1 class="brand">
+      🌱 EcoTrackAI
+    </h1>
+
+    <p class="subtitle">
+      Create Your Account
+    </p>
+
+    <input
+      [(ngModel)]="name"
+      placeholder="Full Name"
+      class="auth-input">
+
+    <div
+      *ngIf="nameError"
+      class="field-error">
+
+      {{ nameError }}
+
+    </div>
+
+    <input
+      [(ngModel)]="email"
+      placeholder="Email Address"
+      class="auth-input">
+
+    <div
+      *ngIf="emailError"
+      class="field-error">
+
+      {{ emailError }}
+
+    </div>
+
+    <input
+      [(ngModel)]="mobileNumber"
+      placeholder="Mobile Number"
+      class="auth-input">
+
+    <div
+      *ngIf="mobileError"
+      class="field-error">
+
+      {{ mobileError }}
+
+    </div>
+
+    <input
+      [(ngModel)]="password"
+      type="password"
+      placeholder="Password"
+      class="auth-input">
+
+    <div
+      *ngIf="passwordError"
+      class="field-error">
+
+      {{ passwordError }}
+
+    </div>
+
+    <button
+      (click)="register()"
+      class="btn-primary"
+      [disabled]="isLoading">
+
+      {{
+        isLoading
+          ? 'Creating Account...'
+          : 'Create Account'
+      }}
+
+    </button>
+
+    <div
+      *ngIf="errorMessage"
+      class="error-message">
+
+      {{ errorMessage }}
+
+    </div>
+
+    <div
+      *ngIf="successMessage"
+      class="success-message">
+
+      {{ successMessage }}
+
+    </div>
+
+    <div class="register-link">
+
+  <span>
+    Already have an account?
+  </span>
+
+  <a routerLink="/login">
+    Login
+  </a>
+
+</div>
+
+  </div>
+
+</div>

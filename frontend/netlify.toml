@@ -1,0 +1,44 @@
+# Netlify configuration for EcoTrackAI Angular frontend
+# Docs: https://docs.netlify.com/configure-builds/file-based-configuration/
+
+[build]
+  # Base directory relative to the repo root
+  base = "frontend"
+
+  # Angular build command
+  command = "npm run build"
+
+  # Angular 21 output directory (browser subfolder is Angular 17+ behavior)
+  publish = "dist/ecotrack-ui/browser"
+
+# SPA routing — serves index.html for all routes
+# This works alongside src/_redirects for belt-and-suspenders coverage
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Security headers for all responses
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Cache static assets aggressively (hashed filenames — safe to cache forever)
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
